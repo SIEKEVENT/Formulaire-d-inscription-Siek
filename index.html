@@ -295,6 +295,73 @@
       box-shadow: 0 0 0 3px rgba(155, 44, 44, 0.12);
     }
 
+    /* Choix du secteur d'activité */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(5, auto);
+      grid-auto-flow: column;
+      gap: 0.5rem;
+    }
+
+    .choice {
+      position: relative;
+      display: flex;
+      cursor: pointer;
+    }
+
+    .choice input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .choice span {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 44px;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.25;
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-input);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .choice:hover span {
+      border-color: var(--accent-gold);
+    }
+
+    .choice input:checked + span {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #FFFFFF;
+    }
+
+    .choice input:focus-visible + span {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px var(--accent-gold-soft);
+    }
+
+    .choice-grid[aria-invalid="true"] .choice span {
+      border-color: var(--error-color);
+    }
+
+    .choice-other {
+      grid-column: 1 / -1;
+      grid-row: 6;
+    }
+
+    .choice-other[hidden] {
+      display: none;
+    }
+
     .error-message {
       font-size: 0.78rem;
       color: var(--error-color);
@@ -569,6 +636,16 @@
         gap: 1.05rem;
       }
 
+      .choice-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+        grid-auto-flow: row;
+      }
+
+      .choice-other {
+        grid-row: auto;
+      }
+
       .summary-row {
         grid-template-columns: 1fr;
         gap: 0.2rem;
@@ -697,35 +774,92 @@
               <span id="firstNameError" class="error-message" role="alert" aria-live="polite"></span>
             </div>
 
-            <!-- 3. Activité (pleine largeur + datalist discret) -->
+            <!-- 3. Secteur d'activité (choix à cliquer) -->
             <div class="field-group full-width">
-              <label for="activity" class="field-label">
-                Activité <span class="required-mark" aria-hidden="true">*</span>
-              </label>
-              <input
-                type="text"
+              <span id="activityLabel" class="field-label">
+                Votre secteur d'activité <span class="required-mark" aria-hidden="true">*</span>
+              </span>
+              <div
                 id="activity"
-                name="activity"
-                class="field-input"
-                list="activitySuggestions"
-                autocomplete="organization-title"
-                placeholder="Ex. Conseil, BTP, Finance, Commerce, Tech…"
+                class="choice-grid"
+                role="radiogroup"
+                aria-labelledby="activityLabel"
                 aria-required="true"
                 aria-invalid="false"
                 aria-describedby="activityError"
               >
-              <datalist id="activitySuggestions">
-                <option value="Conseil & Stratégie"></option>
-                <option value="BTP & Immobilier"></option>
-                <option value="Finance, Audit & Assurance"></option>
-                <option value="Commerce & Import-Export"></option>
-                <option value="Tech, Digital & IT"></option>
-                <option value="Santé & Bien-être"></option>
-                <option value="Droit & Fiscalité"></option>
-                <option value="Communication & Médias"></option>
-                <option value="Industrie & Logistique"></option>
-                <option value="Éducation & Formation"></option>
-              </datalist>
+                <label class="choice">
+                  <input type="radio" name="activity" value="BTP">
+                  <span>BTP</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Transport">
+                  <span>Transport</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Commerce">
+                  <span>Commerce</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Restauration">
+                  <span>Restauration</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Informatique / Numérique">
+                  <span>Informatique / Numérique</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Formation">
+                  <span>Formation</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Santé / Bien-être">
+                  <span>Santé / Bien-être</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Immobilier">
+                  <span>Immobilier</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Services aux entreprises">
+                  <span>Services aux entreprises</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Services à la personne">
+                  <span>Services à la personne</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Mode / Beauté">
+                  <span>Mode / Beauté</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Agriculture">
+                  <span>Agriculture</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Animation">
+                  <span>Animation</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Événementiel">
+                  <span>Événementiel</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="activity" value="Autre">
+                  <span>Autre</span>
+                </label>
+                <input
+                  type="text"
+                  id="activityOther"
+                  name="activityOther"
+                  class="field-input choice-other"
+                  placeholder="Précisez votre activité"
+                  aria-label="Précisez votre activité"
+                  aria-describedby="activityError"
+                  maxlength="100"
+                  hidden
+                >
+              </div>
               <span id="activityError" class="error-message" role="alert" aria-live="polite"></span>
             </div>
 
@@ -901,6 +1035,42 @@
         logoFallback.classList.add('is-visible');
       }
 
+      const activityOther = document.getElementById('activityOther');
+
+      function selectedActivity() {
+        return form.querySelector('input[name="activity"]:checked');
+      }
+
+      /**
+       * Retourne la valeur nettoyée d'un champ (pour « Autre », le texte précisé).
+       */
+      function getValue(fieldKey) {
+        if (fieldKey !== 'activity') return fields[fieldKey].value.trim();
+        const choice = selectedActivity();
+        if (!choice) return '';
+        return choice.value === 'Autre' ? activityOther.value.trim() : choice.value;
+      }
+
+      /**
+       * Place le curseur sur un champ (ou sur l'élément utile du choix d'activité).
+       */
+      function focusField(fieldKey) {
+        if (fieldKey !== 'activity') {
+          fields[fieldKey].focus();
+        } else if (selectedActivity()) {
+          activityOther.focus();
+        } else {
+          fields.activity.querySelector('input').focus();
+        }
+      }
+
+      // Le champ « Précisez » n'apparaît que si « Autre » est choisi
+      fields.activity.addEventListener('change', function (event) {
+        if (event.target.name !== 'activity') return;
+        activityOther.hidden = event.target.value !== 'Autre';
+        if (activityOther.hidden) activityOther.value = '';
+      });
+
       /**
        * Affiche un message d'erreur sous un champ donné.
        */
@@ -927,7 +1097,7 @@
        * Valide un champ individuellement et retourne true s'il est valide.
        */
       function validateField(fieldKey) {
-        const value = fields[fieldKey].value.trim();
+        const value = getValue(fieldKey);
 
         switch (fieldKey) {
           case 'lastName':
@@ -956,7 +1126,9 @@
 
           case 'activity':
             if (!value) {
-              setError('activity', 'Veuillez préciser votre secteur ou activité.');
+              setError('activity', selectedActivity()
+                ? 'Veuillez préciser votre activité.'
+                : "Veuillez choisir votre secteur d'activité.");
               return false;
             }
             if (value.length < 2) {
@@ -1059,14 +1231,14 @@
           if (!valid) {
             isFormValid = false;
             if (!firstInvalidField) {
-              firstInvalidField = fields[key];
+              firstInvalidField = key;
             }
           }
         });
 
         if (!isFormValid) {
           if (firstInvalidField) {
-            firstInvalidField.focus();
+            focusField(firstInvalidField);
           }
           return;
         }
@@ -1075,7 +1247,7 @@
         const data = {
           lastName: fields.lastName.value.trim(),
           firstName: fields.firstName.value.trim(),
-          activity: fields.activity.value.trim(),
+          activity: selectedActivity().value === 'Autre' ? `Autre : ${getValue('activity')}` : getValue('activity'),
           phone: fields.phone.value.trim(),
           email: fields.email.value.trim(),
           reference: generateReference()
@@ -1090,8 +1262,17 @@
           await sendRegistration(data);
         } catch (error) {
           console.error("Échec de l'envoi de l'inscription :", error);
-          submitError.textContent =
-            "Votre inscription n'a pas pu être envoyée. Vérifiez votre connexion puis réessayez.";
+          const reason = String(error.message);
+          if (/activat/i.test(reason)) {
+            submitError.textContent =
+              "Le formulaire n'est pas encore activé : l'organisateur doit cliquer sur le lien reçu par mail de FormSubmit.";
+          } else if (window.location.protocol === 'file:' || /web server/i.test(reason)) {
+            submitError.textContent =
+              "L'envoi ne fonctionne pas depuis un fichier ouvert sur l'ordinateur : la page doit être mise en ligne.";
+          } else {
+            submitError.textContent =
+              `Votre inscription n'a pas pu être envoyée. Réessayez dans un instant. (Détail : ${reason})`;
+          }
           submitError.classList.add('is-visible');
           return;
         } finally {
@@ -1127,6 +1308,7 @@
       // Retour au formulaire pour une nouvelle inscription
       newRegistrationBtn.addEventListener('click', function () {
         form.reset();
+        activityOther.hidden = true;
         Object.keys(fields).forEach(clearError);
 
         confirmationView.classList.remove('is-entering');
